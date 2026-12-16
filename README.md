@@ -1,6 +1,6 @@
 # Análise do comportamento e da retenção dos clientes
 
-## Overview
+## Visão geral
 Este projeto analisa o comportamento de clientes em um dataset de e-commerce com foco em frequência de compra, retenção e concentração de receita.
 
 O objetivo é ir além de análises básicas de vendas e entender como os clientes se comportam ao longo do tempo.
@@ -76,12 +76,13 @@ O script Python utiliza as seguintes variáveis de ambiente para conexão com o 
 - `DB_PORT`
 - `DB_NAME`
 
-Você pode usar o arquivo `.env.example` como referência para essa configuração.
+Use `.env.example` como referência e defina as variáveis no terminal antes de executar os scripts. `DB_USER` e `DB_PASSWORD` são obrigatórias; host, porta e banco têm valores locais padrão. O script não carrega automaticamente um arquivo `.env`; não versione credenciais reais.
 
 ### 3. Instalar as dependências Python
 
-` ```bash 
-pip install -r requirements.txt `
+```bash
+pip install -r requirements.txt
+```
 
 ### 4. Executar os scripts SQL na ordem correta
 
@@ -105,9 +106,11 @@ python python/export_powerbi.py
 
 ### 6. Validar os dados exportados
 
-Para conferir a saída gerada e validar as principais tabelas analíticas:
+Para conferir a saída gerada e verificar valores nulos nas chaves, duplicidade, contagens de clientes e pedidos, reconciliação de receita e consistência da taxa de recompra:
 
+```bash
 python python/analysis.py
+```
 
 ### 7. Construir o dashboard no Power BI
 
@@ -123,4 +126,11 @@ No Power BI, os dados exportados foram utilizados para a construção de um dash
 
 ## Principais insights
 
-A análise mostrou uma base com aproximadamente 93 mil clientes e 96 mil pedidos, o que já indica uma relação relativamente baixa entre clientes e recompra. Esse comportamento aparece de forma ainda mais clara na taxa de recompra, de 3,00%, sugerindo predominância de clientes de compra única. Também foi possível observar concentração de receita em um grupo reduzido de clientes com maior faturamento, além de uma trajetória de crescimento nas vendas ao longo do período analisado, especialmente entre 2017 e 2018.
+| Indicador | Resultado aproximado |
+|---|---:|
+| Clientes únicos | 93 mil |
+| Pedidos entregues | 96 mil |
+| Taxa de recompra | 3,00% |
+| Views analíticas | 5 |
+
+A taxa de recompra é a proporção de clientes identificados por `customer_unique_id` que realizaram mais de um pedido entregue, entre todos os clientes com pedidos entregues na camada analítica. Trata-se de uma medida descritiva da janela observada no dataset, não de uma taxa de retenção por coorte nem de uma previsão de comportamento futuro. O resultado indica predominância de compradores de compra única. Também foi possível observar concentração de receita em um grupo reduzido de clientes com maior faturamento, além de uma trajetória de crescimento nas vendas ao longo do período analisado, especialmente entre 2017 e 2018.
